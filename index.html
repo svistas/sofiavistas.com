@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sofia Vistas | Platform Engineer</title>
+    <meta name="description" content="Sofia Vistas, platform engineer focused on developer productivity. An interactive terminal: type help to look around." />
+    <meta name="theme-color" content="#1b1d1e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sofiavistas.com/" />
+    <meta property="og:title" content="Sofia Vistas | Platform Engineer" />
+    <meta property="og:description" content="Platform engineer focused on developer productivity. Type help to look around." />
+    <link rel="canonical" href="https://sofiavistas.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="screen">
+      <h1 class="visually-hidden">Sofia Vistas, Platform Engineer</h1>
+      <noscript><!--static-profile--></noscript>
+      <div id="output" role="log" aria-label="Terminal output"></div>
+      <form id="prompt" hidden>
+        <span id="ps1"></span>
+        <input id="input" type="text" aria-label="Terminal command, type help to list commands"
+          autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+      </form>
+    </main>
+    <nav id="shortcuts" aria-label="Shortcuts"></nav>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

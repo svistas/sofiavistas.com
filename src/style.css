@@ -1,0 +1,139 @@
+@import '@fontsource/inconsolata/400.css';
+@import '@fontsource/inconsolata/700.css';
+
+:root {
+  color-scheme: dark;
+  --background: #1b1d1e;
+  --bar: #353535;
+  --text: #bbb;
+  --muted: #8f9496;
+  --user: #23e298;
+  --dir: #e0922a;
+  --error: #ff7b72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.45 'Inconsolata', monospace;
+}
+
+#screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem max(1rem, calc((100% - 84ch) / 2));
+  scrollbar-color: var(--muted) transparent;
+}
+
+.line {
+  min-height: 1.45em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#prompt:not([hidden]) {
+  display: flex;
+}
+
+#ps1 {
+  flex: none;
+}
+
+#input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0; /* The caret shows focus, as in a terminal. */
+  background: none;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--user);
+}
+
+a,
+button {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+a:hover,
+button:hover {
+  color: var(--user);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--user);
+  outline-offset: 2px;
+}
+
+.user {
+  color: var(--user);
+}
+
+.dir {
+  color: var(--dir);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+}
+
+#shortcuts {
+  background: var(--bar);
+  padding: 0 max(1rem, calc((100% - 84ch) / 2)) env(safe-area-inset-bottom);
+}
+
+#shortcuts .line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+}
+
+#shortcuts button {
+  padding: 0.6rem 0;
+}
+
+noscript section {
+  margin-bottom: 1.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 1.15rem;
+  }
+
+  #shortcuts .line {
+    column-gap: 1.25rem;
+  }
+}
