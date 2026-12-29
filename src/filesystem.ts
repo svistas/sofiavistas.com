@@ -28,6 +28,7 @@ const roleFile = (role: Role): FileNode =>
     [muted(`${role.from} – ${role.to} · ${role.location}`)],
     [],
     ...role.highlights.map((highlight): Line => [`- ${highlight}`]),
+    ...(role.link ? [[], ['See ', { text: role.link.label, href: role.link.href }]] : []),
   ]);
 
 export const home: DirNode = dir('~', [
@@ -58,6 +59,8 @@ export const home: DirNode = dir('~', [
     file('contact.txt', [
       ['Email:    ', { text: links.email.label, href: links.email.href }],
       ['LinkedIn: ', { text: links.linkedin.label, href: links.linkedin.href }],
+      ['GitHub:   ', { text: links.github.label, href: links.github.href }],
+      ['GitLab:   ', { text: links.gitlab.label, href: links.gitlab.href }],
     ]),
   ]),
 ]);

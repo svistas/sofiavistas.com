@@ -8,6 +8,7 @@ export interface Role {
   from: string;
   to: string;
   highlights: readonly string[];
+  link?: { label: string; href: string };
 }
 
 export const profile = {
@@ -29,6 +30,11 @@ export const links = {
     label: 'linkedin.com/in/sofiavistas',
     href: 'https://www.linkedin.com/in/sofiavistas',
   },
+  github: { label: 'github.com/svistas', href: 'https://github.com/svistas' },
+  gitlab: {
+    label: 'my merged open source work',
+    href: 'https://gitlab.com/groups/gitlab-org/-/merge_requests?scope=all&state=merged&author_username=svistas',
+  },
 } as const satisfies Record<string, { label: string; href: string }>;
 
 export const roles: readonly Role[] = [
@@ -48,6 +54,7 @@ export const roles: readonly Role[] = [
       'Built an MCP server that turns coding agents into CI triage assistants, with a person approving every change',
       'Automated container registry releases across five projects with a CLI written in Go',
     ],
+    link: links.gitlab,
   },
   {
     slug: 'catena-media',

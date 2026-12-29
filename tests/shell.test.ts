@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { commands } from '../src/commands.ts';
-import { roles } from '../src/content.ts';
+import { links, roles } from '../src/content.ts';
 import { Shell } from '../src/shell.ts';
 import { staticProfile } from '../src/static-html.ts';
 import { plainText } from '../src/text.ts';
@@ -63,7 +63,9 @@ describe('commands', () => {
   });
 
   it('opens known links only', () => {
-    expect(shell.run('open linkedin').effect).toMatchObject({ type: 'open' });
+    for (const name of Object.keys(links)) {
+      expect(shell.run(`open ${name}`).effect).toMatchObject({ type: 'open' });
+    }
     expect(shell.run('open constructor').effect).toBeUndefined();
   });
 

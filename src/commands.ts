@@ -144,7 +144,7 @@ export const commands: readonly Command[] = [
   {
     name: 'open',
     usage: 'open <link>',
-    summary: openTargets.join(' or '),
+    summary: openTargets.join(', '),
     completes: openTargets,
     run: ([target = '']) => {
       const link = Object.entries(links).find(([name]) => name === target)?.[1];
